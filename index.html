@@ -287,11 +287,11 @@
                     <div id="widget-term-content"></div>
                 </div>
 
-                <!-- Hızlı İşlemler ve Arşivi Sıfırla -->
+                <!-- Hızlı İşlemler -->
                 <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm space-y-3">
                     <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Platform Yönetimi</div>
                     <p class="text-xs text-slate-300 leading-relaxed">
-                        Tüm üyelikler, bildirimler, görseller ve bilimsel içerikler tarayıcınızın yerel belleğinde saklanır.
+                        Üyelikler, gönderiler, oylar, yorumlar ve bildirimler Supabase bulut veritabanı ile eşzamanlı çalışır.
                     </p>
                     <div class="grid grid-cols-2 gap-2">
                         <button type="button" onclick="handleWriteArticleClick()" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-colors">
@@ -300,10 +300,6 @@
                         <button type="button" onclick="requireAuth(() => openQuestionModal())" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">
                             Soru Sor
                         </button>
-                    </div>
-                    <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
-                        <span>Sıfır Başlangıç Arşivi</span>
-                        <button type="button" onclick="requestResetArchive()" class="text-rose-400 hover:text-rose-300 underline font-semibold">Arşivi Sıfırla</button>
                     </div>
                 </div>
             </aside>
@@ -796,20 +792,6 @@
                     <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700">Etkinliği Ekle</button>
                 </div>
             </form>
-        </div>
-    </div>
-
-    <!-- 10. MODAL: ARŞİVİ SIFIRLAMA ONAYI -->
-    <div id="modal-reset-confirm" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">Tüm Arşivi Sıfırla?</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Kayıtlı tüm üyeler, makaleler, sorular, sözlük terimleri, dersler, etkinlikler ve bildirimler kalıcı olarak silinip platform sıfır haline döndürülecek.
-            </p>
-            <div class="flex justify-end gap-2">
-                <button type="button" onclick="closeModal('modal-reset-confirm')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300">Vazgeç</button>
-                <button type="button" onclick="confirmResetArchive()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700">Evet, Sıfırla</button>
-            </div>
         </div>
     </div>
 
@@ -2110,7 +2092,10 @@
         function submitTerm(e) {
             e.preventDefault();
             const user = getCurrentUser();
-            if (!user || !isAuthority(user)) return;
+            if (!user || !isAuthority(user)) {
+                showToast('Sözlüğe terim ekleme yetkisi yalnızca Kurucu ve Üst Yetkililere aittir.');
+                return;
+            }
 
             appData.dictionary.unshift({
                 id: 'term_' + Date.now(),
@@ -2129,7 +2114,10 @@
         function submitLesson(e) {
             e.preventDefault();
             const user = getCurrentUser();
-            if (!user || !isAuthority(user)) return;
+            if (!user || !isAuthority(user)) {
+                showToast('Ders modülü ekleme yetkisi yalnızca Kurucu ve Üst Yetkililere aittir.');
+                return;
+            }
 
             appData.lessons.unshift({
                 id: 'les_' + Date.now(),
@@ -2149,7 +2137,10 @@
         function submitEvent(e) {
             e.preventDefault();
             const user = getCurrentUser();
-            if (!user || !isAuthority(user)) return;
+            if (!user || !isAuthority(user)) {
+                showToast('Etkinlik oluşturma yetkisi yalnızca Kurucu ve Üst Yetkililere aittir.');
+                return;
+            }
 
             appData.events.unshift({
                 id: 'ev_' + Date.now(),
@@ -2324,18 +2315,6 @@
             renderArticles();
             renderQA();
             renderDictionary();
-        }
-
-        function requestResetArchive() {
-            openModal('modal-reset-confirm');
-        }
-
-        function confirmResetArchive() {
-            appData = JSON.parse(JSON.stringify(INITIAL_STATE));
-            saveData();
-            closeModal('modal-reset-confirm');
-            switchSection('articles');
-            showToast('Tüm arşiv ve üyelik verileri sıfırlandı.');
         }
 
         // ==========================================
