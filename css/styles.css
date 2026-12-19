@@ -1,5 +1,72 @@
+:root,
+[data-accent="emerald"] {
+    --kb-accent: #059669;
+    --kb-accent-hover: #047857;
+    --kb-accent-soft: rgba(16, 185, 129, 0.12);
+    --kb-accent-text: #047857;
+    --kb-accent-dark-text: #34d399;
+}
+
+[data-accent="sky"] {
+    --kb-accent: #0284c7;
+    --kb-accent-hover: #0369a1;
+    --kb-accent-soft: rgba(14, 165, 233, 0.13);
+    --kb-accent-text: #0369a1;
+    --kb-accent-dark-text: #38bdf8;
+}
+
+[data-accent="purple"] {
+    --kb-accent: #7c3aed;
+    --kb-accent-hover: #6d28d9;
+    --kb-accent-soft: rgba(139, 92, 246, 0.13);
+    --kb-accent-text: #6d28d9;
+    --kb-accent-dark-text: #a78bfa;
+}
+
+[data-accent="amber"] {
+    --kb-accent: #d97706;
+    --kb-accent-hover: #b45309;
+    --kb-accent-soft: rgba(245, 158, 11, 0.14);
+    --kb-accent-text: #b45309;
+    --kb-accent-dark-text: #fbbf24;
+}
+
+[data-accent="rose"] {
+    --kb-accent: #e11d48;
+    --kb-accent-hover: #be123c;
+    --kb-accent-soft: rgba(244, 63, 94, 0.13);
+    --kb-accent-text: #be123c;
+    --kb-accent-dark-text: #fb7185;
+}
+
 body {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.kb-btn-accent {
+    background-color: var(--kb-accent) !important;
+    color: #ffffff !important;
+}
+
+.kb-btn-accent:hover {
+    background-color: var(--kb-accent-hover) !important;
+}
+
+.kb-badge-accent {
+    background-color: var(--kb-accent-soft);
+    color: var(--kb-accent-text);
+}
+
+.dark .kb-badge-accent {
+    color: var(--kb-accent-dark-text);
+}
+
+.kb-text-accent {
+    color: var(--kb-accent);
+}
+
+.dark .kb-text-accent {
+    color: var(--kb-accent-dark-text);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -11,7 +78,161 @@ body {
     scrollbar-width: none;
 }
 
+/* Zengin Bilimsel Makale Tipografisi */
+.article-prose {
+    line-height: 1.85;
+    word-break: break-word;
+}
+
 .article-prose p {
     margin-bottom: 1.15rem;
     line-height: 1.85;
+}
+
+.article-prose h2 {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-top: 1.85rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.35;
+    color: inherit;
+    scroll-margin-top: 4.5rem;
+}
+
+.article-prose h3 {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin-top: 1.4rem;
+    margin-bottom: 0.55rem;
+    line-height: 1.4;
+    color: inherit;
+    scroll-margin-top: 4.5rem;
+}
+
+.article-prose ul {
+    list-style-type: disc;
+    padding-left: 1.45rem;
+    margin-bottom: 1.15rem;
+}
+
+.article-prose ol {
+    list-style-type: decimal;
+    padding-left: 1.45rem;
+    margin-bottom: 1.15rem;
+}
+
+.article-prose li {
+    margin-bottom: 0.35rem;
+}
+
+.article-prose blockquote {
+    border-left: 4px solid var(--kb-accent);
+    padding: 0.75rem 1rem;
+    margin: 1.2rem 0;
+    background: rgba(148, 163, 184, 0.1);
+    border-radius: 0 0.75rem 0.75rem 0;
+    font-style: italic;
+}
+
+.article-prose code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.875em;
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.375rem;
+    background: rgba(148, 163, 184, 0.18);
+}
+
+.article-prose pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.84rem;
+    padding: 1rem;
+    border-radius: 0.85rem;
+    background: #0f172a;
+    color: #e2e8f0;
+    overflow-x: auto;
+    margin: 1.15rem 0;
+}
+
+.article-prose pre code {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+}
+
+.kb-callout {
+    border-left: 4px solid var(--kb-accent);
+    background: var(--kb-accent-soft);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0.85rem;
+    margin: 1.25rem 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.9rem;
+}
+
+/* Okuma ilerleme çubuğu */
+#reader-progress-bar {
+    transition: width 80ms linear;
+}
+
+/* Zaman çizelgesi (Timeline) görünümü */
+.kb-timeline-line {
+    position: relative;
+    padding-left: 1.75rem;
+}
+
+.kb-timeline-line::before {
+    content: '';
+    position: absolute;
+    left: 0.45rem;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 2px;
+    background: rgba(148, 163, 184, 0.35);
+}
+
+.kb-timeline-dot {
+    position: absolute;
+    left: 0.1rem;
+    top: 1.35rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+    background: var(--kb-accent);
+    box-shadow: 0 0 0 4px var(--kb-accent-soft);
+}
+
+/* Akademik Yazdırma / PDF Çıktısı Stili */
+@media print {
+    header,
+    main,
+    footer,
+    #top-announcement-slot,
+    #toast-container,
+    #modal-reader .sticky,
+    #reader-related-box,
+    #reader-comment-form-slot {
+        display: none !important;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    #modal-reader {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    #modal-reader > div {
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+    }
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" class="light">
+<html lang="tr" class="light" data-accent="emerald">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +25,9 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
+    <!-- ÜST CANLI DUYURU BANDI (KURUCU STÜDYOSU TARAFINDAN YÖNETİLİR) -->
+    <div id="top-announcement-slot"></div>
+
     <!-- ÜST GEZİNTİ ÇUBUĞU (NAVBAR) -->
     <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -34,41 +37,21 @@
                     <div id="navbar-logo" class="w-11 h-11 rounded-full shrink-0 shadow-sm group-hover:scale-105 transition-transform"></div>
                     <div>
                         <div class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
-                            Kreatif <span class="text-emerald-600 dark:text-emerald-400">Bilim</span>
+                            Kreatif <span class="kb-text-accent">Bilim</span>
                         </div>
-                        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5 hidden sm:block">
+                        <div id="navbar-slogan" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5 hidden sm:block">
                             Kaynaklı Popüler Bilim Arşivi
                         </div>
                     </div>
                 </button>
 
-                <!-- Orta: Ana Sekmeler (Masaüstü) -->
-                <nav class="hidden xl:flex items-center gap-1">
-                    <button type="button" onclick="switchSection('articles')" id="nav-articles" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold transition-colors">
-                        Makaleler
-                    </button>
-                    <button type="button" onclick="switchSection('qa')" id="nav-qa" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium transition-colors">
-                        Soru-Cevap
-                    </button>
-                    <button type="button" onclick="switchSection('dictionary')" id="nav-dictionary" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium transition-colors">
-                        Bilim Sözlüğü
-                    </button>
-                    <button type="button" onclick="switchSection('academy')" id="nav-academy" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium transition-colors">
-                        Akademi
-                    </button>
-                    <button type="button" onclick="switchSection('events')" id="nav-events" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium transition-colors">
-                        Etkinlikler
-                    </button>
-                    <button type="button" onclick="switchSection('members')" id="nav-members" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium transition-colors flex items-center gap-1.5">
-                        <span>Üyeler & Yetki</span>
-                        <span id="nav-pending-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500 text-white">0</span>
-                    </button>
-                </nav>
+                <!-- Orta: Dinamik Ana Sekmeler & Kurucu Özel Alanları (Masaüstü) -->
+                <nav id="desktop-nav" class="hidden xl:flex items-center gap-1 overflow-x-auto no-scrollbar max-w-2xl"></nav>
 
                 <!-- Sağ: Arama, Tema, Bildirim Kutusu, Üyelik ve Makale Yaz -->
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 shrink-0">
                     <!-- Arama -->
-                    <div class="relative hidden md:block w-44 lg:w-52">
+                    <div class="relative hidden md:block w-40 lg:w-48">
                         <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                         <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="Arşivde ara..."
                             class="w-full pl-9 pr-3 py-1.5 text-sm bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-900 rounded-xl outline-none transition-all">
@@ -92,7 +75,7 @@
                             <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60">
                                 <span class="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">Bildirim Kutusu</span>
                                 <div class="flex items-center gap-2">
-                                    <button type="button" onclick="markAllNotificationsRead()" class="text-[11px] font-semibold text-emerald-600 hover:underline dark:text-emerald-400">Tümünü Okundu İşaretle</button>
+                                    <button type="button" onclick="markAllNotificationsRead()" class="text-[11px] font-semibold kb-text-accent hover:underline">Tümünü Okundu İşaretle</button>
                                     <span class="text-slate-300 dark:text-slate-700">|</span>
                                     <button type="button" onclick="clearMyNotifications()" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600">Temizle</button>
                                 </div>
@@ -111,7 +94,7 @@
                     </span>
 
                     <!-- Makale Yaz Butonu -->
-                    <button type="button" onclick="handleWriteArticleClick()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition-colors">
+                    <button type="button" onclick="handleWriteArticleClick()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold kb-btn-accent shadow-sm transition-colors">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                         <span class="hidden sm:inline">Makale Yaz</span>
                     </button>
@@ -129,14 +112,7 @@
             <div class="relative md:hidden mb-2">
                 <input type="text" oninput="handleSearch(this.value)" placeholder="Arşivde ara..." class="w-full px-3.5 py-2 text-sm bg-slate-100 dark:bg-slate-800 rounded-xl outline-none">
             </div>
-            <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="switchSection('articles'); toggleMobileMenu();" class="px-3 py-2 rounded-xl text-left text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Makaleler</button>
-                <button type="button" onclick="switchSection('qa'); toggleMobileMenu();" class="px-3 py-2 rounded-xl text-left text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Soru-Cevap</button>
-                <button type="button" onclick="switchSection('dictionary'); toggleMobileMenu();" class="px-3 py-2 rounded-xl text-left text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Bilim Sözlüğü</button>
-                <button type="button" onclick="switchSection('academy'); toggleMobileMenu();" class="px-3 py-2 rounded-xl text-left text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Akademi</button>
-                <button type="button" onclick="switchSection('events'); toggleMobileMenu();" class="px-3 py-2 rounded-xl text-left text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Etkinlikler</button>
-                <button type="button" onclick="switchSection('members'); toggleMobileMenu();" class="px-3 py-2 rounded-xl text-left text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Üyeler & Yetki</button>
-            </div>
+            <div id="mobile-nav-grid" class="grid grid-cols-2 gap-1.5"></div>
             <div id="mobile-auth-actions" class="pt-2 border-t border-slate-200 dark:border-slate-800 flex gap-2"></div>
         </div>
     </header>
@@ -148,6 +124,10 @@
             <!-- SOL / ANA AKIŞ (8 SÜTUN) -->
             <div class="lg:col-span-8 space-y-5">
 
+                <!-- Öne Çıkan Bilim Vitrini ve Kurucu Üst Blokları -->
+                <div id="hero-spotlight-slot" class="empty:hidden"></div>
+                <div id="custom-top-blocks-slot" class="space-y-4 empty:hidden"></div>
+
                 <!-- 1. BÖLÜM: MAKALELER VE BİLİM AKIŞI -->
                 <section id="section-articles" class="space-y-5">
                     <!-- Kategori Filtre Şeridi -->
@@ -155,16 +135,22 @@
                         <div id="category-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
                     </div>
 
-                    <!-- Sıralama & Filtre Çubuğu -->
+                    <!-- Sıralama, Okuma Listesi & Rastgele Keşif Çubuğu -->
                     <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <div class="flex items-center gap-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
                             <button type="button" onclick="setArticleTab('latest')" id="tab-latest" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-colors">En Yeni</button>
                             <button type="button" onclick="setArticleTab('popular')" id="tab-popular" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-colors">En Çok Beğenilen</button>
                             <button type="button" onclick="setArticleTab('editor')" id="tab-editor" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-colors">Editör Seçimi</button>
+                            <button type="button" onclick="setArticleTab('saved')" id="tab-saved" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-colors">
+                                ★ Kaydedilenler (<span id="saved-count-badge">0</span>)
+                            </button>
                         </div>
-                        <span class="text-xs text-slate-500 dark:text-slate-400">
-                            Toplam <strong id="filtered-count" class="text-slate-900 dark:text-white">0</strong> makale
-                        </span>
+                        <div class="flex items-center gap-3">
+                            <button type="button" onclick="openRandomDiscovery()" class="text-xs font-bold kb-text-accent hover:underline">🎲 Rastgele Keşfet</button>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">
+                                <strong id="filtered-count" class="text-slate-900 dark:text-white">0</strong> makale
+                            </span>
+                        </div>
                     </div>
 
                     <!-- Makale Listesi -->
@@ -173,28 +159,38 @@
 
                 <!-- 2. BÖLÜM: SORU-CEVAP -->
                 <section id="section-qa" class="hidden space-y-5">
-                    <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Bilimsel Soru-Cevap Platformu</h2>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Giriş yapan tüm üyeler soru sorabilir, yanıt yazabilir ve tek seferlik faydalı oyu verebilir.</p>
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-900 dark:text-white">Bilimsel Soru-Cevap Platformu</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Üyeler soru sorabilir, yanıt yazabilir ve en doğru yanıtı "Doğrulanmış Çözüm" seçebilir.</p>
+                            </div>
+                            <button type="button" onclick="requireAuth(() => openQuestionModal(null), 'Soru sormak için üye girişi yapmanız gerekmektedir.')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold kb-btn-accent transition-colors">
+                                + Soru Sor
+                            </button>
                         </div>
-                        <button type="button" onclick="requireAuth(() => openQuestionModal(), 'Soru sormak için üye girişi yapmanız gerekmektedir.')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors">
-                            + Soru Sor
-                        </button>
+                        <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                            <button type="button" id="qa-filter-all" onclick="setQAFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold">Tümü</button>
+                            <button type="button" id="qa-filter-solved" onclick="setQAFilter('solved')" class="px-3 py-1.5 rounded-xl text-xs font-semibold">✓ Çözülenler</button>
+                            <button type="button" id="qa-filter-unsolved" onclick="setQAFilter('unsolved')" class="px-3 py-1.5 rounded-xl text-xs font-semibold">⏳ Çözüm Bekleyenler</button>
+                        </div>
                     </div>
                     <div id="qa-container" class="space-y-4"></div>
                 </section>
 
                 <!-- 3. BÖLÜM: BİLİM SÖZLÜĞÜ -->
                 <section id="section-dictionary" class="hidden space-y-5">
-                    <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Açık Bilim Sözlüğü</h2>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Kurucu ve Üst Yetkililer tarafından hazırlanan bilimsel kavram tanımları.</p>
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-900 dark:text-white">Açık Bilim Sözlüğü</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Kurucu ve Üst Yetkililer tarafından hazırlanan bulut senkronlu kavram tanımları.</p>
+                            </div>
+                            <button type="button" onclick="requireAuthority(() => openDictionaryModal(null), 'Sözlüğe terim ekleme yetkisi yalnızca Kurucu ve Üst Yetkililere aittir.')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold kb-btn-accent transition-colors">
+                                + Terim Ekle
+                            </button>
                         </div>
-                        <button type="button" onclick="requireAuthority(() => openModal('modal-dictionary'), 'Sözlüğe terim ekleme yetkisi yalnızca Kurucu ve Üst Yetkililere aittir.')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors">
-                            + Terim Ekle
-                        </button>
+                        <div id="dictionary-alpha-bar" class="flex items-center gap-1 overflow-x-auto no-scrollbar pt-2 border-t border-slate-100 dark:border-slate-800"></div>
                     </div>
                     <div id="dictionary-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </section>
@@ -204,43 +200,93 @@
                     <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
                         <div>
                             <h2 class="text-lg font-bold text-slate-900 dark:text-white">Kreatif Bilim Akademi</h2>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Yapılandırılmış ders modülleri ve akademik okuma serileri.</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Yapılandırılmış okuma ders modülleri ve kişisel ilerleme takibi.</p>
                         </div>
-                        <button type="button" onclick="requireAuthority(() => openModal('modal-lesson'), 'Ders modülü ekleme yetkisi yalnızca Kurucu ve Üst Yetkililere aittir.')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors">
+                        <button type="button" onclick="requireAuthority(() => openLessonModal(null), 'Ders modülü ekleme yetkisi yalnızca Kurucu ve Üst Yetkililere aittir.')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold kb-btn-accent transition-colors">
                             + Ders Modülü Ekle
                         </button>
                     </div>
+                    <div id="academy-progress-slot" class="empty:hidden"></div>
                     <div id="academy-container" class="space-y-4"></div>
                 </section>
 
-                <!-- 5. BÖLÜM: ETKİNLİKLER -->
+                <!-- 5. BÖLÜM: BİLİM TESTLERİ (QUIZ) VE ANKETLER -->
+                <section id="section-quizzes" class="hidden space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Bilimsel Bilgi Testleri & Topluluk Anketleri</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Bilimsel bilginizi sınayın, açıklamalı çözümleri inceleyin ve topluluk anketlerine oy verin.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="requireAuthority(() => openQuizCreatorModal(), 'Test hazırlama yetkisi Kurucu ve Üst Yetkililere aittir.')" class="px-3.5 py-2 rounded-xl text-xs font-bold kb-btn-accent">
+                                + Bilim Testi Oluştur
+                            </button>
+                            <button type="button" onclick="requireAuthority(() => openPollCreatorModal(), 'Anket başlatma yetkisi Kurucu ve Üst Yetkililere aittir.')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white">
+                                + Anket Başlat
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">İnteraktif Bilim Testleri</h3>
+                        <div id="quizzes-list-container"></div>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Canlı Bilimsel Anketler</h3>
+                        <div id="polls-list-container" class="space-y-4"></div>
+                    </div>
+                </section>
+
+                <!-- 6. BÖLÜM: ETKİNLİKLER -->
                 <section id="section-events" class="hidden space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
                         <div>
                             <h2 class="text-lg font-bold text-slate-900 dark:text-white">Bilim Seminerleri ve Etkinlik Takvimi</h2>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Gözlem geceleri, seminerler ve çevrimiçi konferans duyuruları.</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Gözlem geceleri, seminerler, çevrimiçi konferanslar ve tek tıkla katılım bildirimi.</p>
                         </div>
-                        <button type="button" onclick="requireAuthority(() => openModal('modal-event'), 'Etkinlik oluşturma yetkisi yalnızca Kurucu ve Üst Yetkililere aittir.')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors">
+                        <button type="button" onclick="requireAuthority(() => openEventModal(null), 'Etkinlik oluşturma yetkisi yalnızca Kurucu ve Üst Yetkililere aittir.')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold kb-btn-accent transition-colors">
                             + Etkinlik Oluştur
                         </button>
                     </div>
                     <div id="events-container" class="space-y-4"></div>
                 </section>
 
-                <!-- 6. BÖLÜM: ÜYELER & ÜST YETKİLİ ONAY KUYRUĞU -->
+                <!-- 7. BÖLÜM: ÜYELER, ARAŞTIRMACILAR & ÜST YETKİLİ ONAY KUYRUĞU -->
                 <section id="section-members" class="hidden space-y-5">
-                    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-4">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Üyeler & Üst Yetkili Onay Sistemi</h2>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                İlk kayıt olan üye otomatik <strong class="text-amber-600 dark:text-amber-400">Kurucu (Baş Yetkili)</strong> olur. Sonraki üyeler Üst Yetkili başvurusu gönderebilir.
-                            </p>
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-900 dark:text-white">Araştırmacılar, Üyeler & Yetki Sistemi</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                    Herhangi bir üyeye tıklayarak araştırmacı profil kartını, Bilim XP seviyesini ve katkılarını inceleyebilirsiniz.
+                                </p>
+                            </div>
+                            <div id="members-action-slot"></div>
                         </div>
-                        <div id="members-action-slot"></div>
+
+                        <div class="flex flex-col sm:flex-row gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                            <input type="text" oninput="setMemberSearch(this.value)" placeholder="Üye adı, @kullanıcı veya unvan ara..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none">
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="setMemberRoleFilter('ALL')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">Tümü</button>
+                                <button type="button" onclick="setMemberRoleFilter('AUTHORITY')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300">Yetkililer</button>
+                                <button type="button" onclick="setMemberRoleFilter('MEMBER')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Okuyucular</button>
+                            </div>
+                        </div>
                     </div>
 
                     <div id="authority-queue-container"></div>
                     <div id="members-list-container" class="space-y-3"></div>
+                </section>
+
+                <!-- 8. BÖLÜM: KURUCU TARAFINDAN SİTE İÇİNDE OLUŞTURULAN DİNAMİK ÖZEL ALANLAR -->
+                <section id="section-custom" class="hidden">
+                    <div id="custom-section-view"></div>
+                </section>
+
+                <!-- 9. BÖLÜM: KURUCU STÜDYOSU (YALNIZCA KURUCU YETKİLİYE ÖZEL) -->
+                <section id="section-founder" class="hidden">
+                    <div id="founder-studio-container"></div>
                 </section>
 
             </div>
@@ -250,12 +296,15 @@
                 <!-- Üyelik / Profil Kartı -->
                 <div id="widget-auth-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm"></div>
 
-                <!-- Platform İstatistikleri (Sıfır Başlangıç) -->
+                <!-- Kurucu Tarafından Eklenen Özel Yan Panel Kartları -->
+                <div id="custom-sidebar-blocks-slot" class="space-y-4 empty:hidden"></div>
+
+                <!-- Platform İstatistikleri -->
                 <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
                     <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Arşiv İstatistikleri</h3>
                     <div class="grid grid-cols-2 gap-2.5 text-center">
                         <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-                            <div id="stat-articles" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+                            <div id="stat-articles" class="text-xl font-extrabold kb-text-accent">0</div>
                             <div class="text-[11px] font-medium text-slate-500">Makale</div>
                         </div>
                         <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
@@ -273,27 +322,42 @@
                     </div>
                 </div>
 
+                <!-- En Aktif Araştırmacılar (Bilim XP Liderlik Tablosu) -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">🏆 Bilim Katkı Sıralaması</h3>
+                        <button type="button" onclick="switchSection('members')" class="text-xs font-bold kb-text-accent hover:underline">Tümü</button>
+                    </div>
+                    <div id="widget-leaderboard" class="space-y-1"></div>
+                </div>
+
                 <!-- Bilim Sözlüğü Widget -->
                 <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
                     <div class="flex items-center justify-between mb-2.5">
                         <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sözlükten Son Terim</h3>
-                        <button type="button" onclick="requireAuthority(() => openModal('modal-dictionary'), 'Sözlüğe terim ekleme yetkisi yalnızca Kurucu ve Üst Yetkililere aittir.')" class="text-xs font-bold text-emerald-600 hover:underline dark:text-emerald-400">+ Ekle</button>
+                        <button type="button" onclick="requireAuthority(() => openDictionaryModal(null), 'Sözlüğe terim ekleme yetkisi yalnızca Kurucu ve Üst Yetkililere aittir.')" class="text-xs font-bold kb-text-accent hover:underline">+ Ekle</button>
                     </div>
                     <div id="widget-term-content"></div>
                 </div>
 
                 <!-- Hızlı İşlemler -->
                 <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm space-y-3">
-                    <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Platform Yönetimi</div>
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Hızlı Bilim Araçları</div>
                     <p class="text-xs text-slate-300 leading-relaxed">
-                        Üyelikler, gönderiler, oylar, yorumlar ve bildirimler Supabase bulut veritabanı ile eşzamanlı çalışır.
+                        Makaleler, özel alanlar, sözlük, akademi, testler, oylar ve bildirimler Supabase bulut veritabanı ile eşzamanlı çalışır.
                     </p>
                     <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="handleWriteArticleClick()" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-colors">
+                        <button type="button" onclick="handleWriteArticleClick()" class="py-2 px-3 rounded-xl kb-btn-accent text-xs font-semibold transition-colors">
                             Makale Yaz
                         </button>
-                        <button type="button" onclick="requireAuth(() => openQuestionModal())" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">
+                        <button type="button" onclick="requireAuth(() => openQuestionModal(null))" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">
                             Soru Sor
+                        </button>
+                        <button type="button" onclick="switchSection('quizzes')" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">
+                            Test & Anket
+                        </button>
+                        <button type="button" onclick="openRandomDiscovery()" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">
+                            🎲 Keşfet
                         </button>
                     </div>
                 </div>
@@ -309,7 +373,7 @@
                 <div id="footer-logo" class="w-10 h-10 rounded-full shrink-0"></div>
                 <div>
                     <div class="text-sm font-bold text-slate-900 dark:text-white">Kreatif Bilim</div>
-                    <div class="text-xs text-slate-500 dark:text-slate-400">Bilimsel şüphecilik ve kaynaklı popüler bilim yayıncılığı</div>
+                    <div id="footer-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Bilimsel şüphecilik ve kaynaklı popüler bilim yayıncılığı</div>
                 </div>
             </div>
             <div class="text-xs text-slate-500 dark:text-slate-400">
@@ -339,13 +403,11 @@
             <div class="p-6 space-y-4">
                 <div id="auth-alert-box" class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-xs font-medium text-amber-800 dark:text-amber-300"></div>
 
-                <!-- Sekmeler -->
                 <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
                     <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-bold transition-colors">Giriş Yap</button>
                     <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-xs font-bold transition-colors">Üye Ol</button>
                 </div>
 
-                <!-- Giriş Formu -->
                 <form id="form-login" onsubmit="handleLogin(event)" class="space-y-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Kullanıcı Adı veya E-posta</label>
@@ -355,10 +417,9 @@
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Şifre</label>
                         <input type="password" id="login-password" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-emerald-500">
                     </div>
-                    <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors">Giriş Yap</button>
+                    <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold kb-btn-accent transition-colors">Giriş Yap</button>
                 </form>
 
-                <!-- Kayıt Formu -->
                 <form id="form-register" onsubmit="handleRegister(event)" class="hidden space-y-3">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
@@ -391,7 +452,7 @@
                         <input type="password" id="reg-password" required minlength="4" placeholder="En az 4 karakter" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-emerald-500">
                     </div>
                     <div id="reg-founder-hint" class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-[11px] text-amber-800 dark:text-amber-300"></div>
-                    <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors">Üye Ol ve Başla</button>
+                    <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold kb-btn-accent transition-colors">Üye Ol ve Başla</button>
                 </form>
             </div>
         </div>
@@ -406,9 +467,9 @@
             </div>
             <form onsubmit="submitProfileUpdate(event)" class="p-6 space-y-4">
                 <div class="flex items-center gap-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-                    <div id="prof-avatar-preview" class="w-16 h-16 rounded-full bg-emerald-600 text-white font-extrabold text-lg flex items-center justify-center overflow-hidden shrink-0"></div>
+                    <div id="prof-avatar-preview" class="w-16 h-16 rounded-full kb-btn-accent font-extrabold text-lg flex items-center justify-center overflow-hidden shrink-0"></div>
                     <div class="space-y-1.5">
-                        <div class="text-xs font-bold">Profil Fotoğrafı</div>
+                        <div class="text-xs font-bold">Profil Fotoğrafı (Otomatik Sıkıştırmalı)</div>
                         <div class="flex flex-wrap gap-2">
                             <label class="cursor-pointer px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">
                                 Fotoğraf Yükle
@@ -450,13 +511,24 @@
 
                 <div class="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                     <button type="button" onclick="closeModal('modal-profile')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">İptal</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700">Değişiklikleri Kaydet</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold kb-btn-accent">Değişiklikleri Kaydet</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- 3. MODAL: ÜST YETKİLİ BAŞVURUSU -->
+    <!-- 3. MODAL: ARAŞTIRMACI / ÜYE PROFİL KARTI -->
+    <div id="modal-member-detail" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Araştırmacı Profili</h3>
+                <button type="button" onclick="closeModal('modal-member-detail')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700">✕</button>
+            </div>
+            <div id="member-detail-content" class="p-6"></div>
+        </div>
+    </div>
+
+    <!-- 4. MODAL: ÜST YETKİLİ BAŞVURUSU -->
     <div id="modal-apply-authority" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center">
         <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
             <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
@@ -465,44 +537,40 @@
             </div>
             <form onsubmit="submitAuthorityApplication(event)" class="p-6 space-y-4">
                 <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Makale yayımlayabilmek için Üst Yetkili onayı gerekir. Başvurunuz Kurucu ve mevcut Üst Yetkililerin bildirim kutusuna düşecektir.
+                    Makale, sözlük terimi, ders modülü ve bilim testi yayımlayabilmek için Üst Yetkili onayı gerekir. Başvurunuz Kurucu ve mevcut Üst Yetkililerin bildirim kutusuna düşer.
                 </p>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Gerekçe / Uzmanlık Notu *</label>
-                    <textarea id="auth-app-note" rows="3" required placeholder="Hangi bilim dallarında makale yazmak istediğinizi belirtin..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-emerald-500"></textarea>
+                    <textarea id="auth-app-note" rows="3" required placeholder="Hangi bilim dallarında içerik üretmek istediğinizi belirtin..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-emerald-500"></textarea>
                 </div>
                 <div class="flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-apply-authority')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300">Vazgeç</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700">Başvuruyu Gönder</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold kb-btn-accent">Başvuruyu Gönder</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- 4. MODAL: MAKALE YAZ (KAPAK + ÇOKLU GALERİ RESİMLERİ) -->
+    <!-- 5. MODAL: MAKALE YAZ / DÜZENLE (MARKDOWN EDİTÖRLÜ + DİZİ + SABİTLEME) -->
     <div id="modal-article" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8">
             <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
-                <h3 class="text-base font-bold text-slate-900 dark:text-white">Yeni Bilimsel Makale Yayımla</h3>
+                <h3 id="art-modal-heading" class="text-base font-bold text-slate-900 dark:text-white">Yeni Bilimsel Makale Yayımla</h3>
                 <button type="button" onclick="closeModal('modal-article')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700">✕</button>
             </div>
-            <form onsubmit="submitArticle(event)" class="p-6 space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <form id="form-article" onsubmit="submitArticle(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Bilim Dalı *</label>
-                        <select id="art-category" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-emerald-500">
-                            <option value="Evrimsel Biyoloji">Evrimsel Biyoloji</option>
-                            <option value="Fizik & Kozmoloji">Fizik & Kozmoloji</option>
-                            <option value="Astronomi">Astronomi</option>
-                            <option value="Sinirbilim & Psikoloji">Sinirbilim & Psikoloji</option>
-                            <option value="Kimya & Malzeme">Kimya & Malzeme</option>
-                            <option value="Yapay Zeka & Teknoloji">Yapay Zeka & Teknoloji</option>
-                            <option value="Bilim Felsefesi">Bilim Felsefesi</option>
-                        </select>
+                        <select id="art-category" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-emerald-500"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Makale Dizisi (İsteğe Bağlı)</label>
+                        <input type="text" id="art-series" placeholder="Örn: Kuantum Temelleri #1" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Yazar</label>
-                        <input type="text" id="art-author-display" readonly class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm text-slate-500">
+                        <input type="text" id="art-author-display" readonly class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs text-slate-500">
                     </div>
                 </div>
 
@@ -511,32 +579,34 @@
                     <input type="text" id="art-title" required placeholder="Araştırma sorusunu veya bulguyu yansıtan başlık..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-emerald-500">
                 </div>
 
-                <!-- Kapak Görseli Yükleme -->
-                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-300 dark:border-slate-700 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Kapak Görseli (İsteğe Bağlı)</span>
-                        <label class="cursor-pointer px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">
-                            Kapak Resmi Seç
-                            <input type="file" id="art-image-input" accept="image/*" onchange="handleSingleImageUpload(event, 'article')" class="hidden">
-                        </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Kapak Görseli -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-300 dark:border-slate-700 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Kapak Görseli</span>
+                            <label class="cursor-pointer px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">
+                                Kapak Seç
+                                <input type="file" id="art-image-input" accept="image/*" onchange="handleSingleImageUpload(event, 'article')" class="hidden">
+                            </label>
+                        </div>
+                        <div id="art-image-preview-box" class="hidden relative">
+                            <img id="art-image-preview" src="" alt="Önizleme" class="w-full max-h-36 object-cover rounded-xl">
+                            <button type="button" onclick="clearSingleImage('article')" class="absolute top-2 right-2 px-2 py-0.5 rounded-lg bg-slate-900/80 text-white text-xs">Kaldır</button>
+                        </div>
+                        <input type="text" id="art-image-caption" placeholder="Görsel açıklaması / kaynak..." class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none">
                     </div>
-                    <div id="art-image-preview-box" class="hidden relative">
-                        <img id="art-image-preview" src="" alt="Önizleme" class="w-full max-h-48 object-cover rounded-xl">
-                        <button type="button" onclick="clearSingleImage('article')" class="absolute top-2 right-2 px-2 py-1 rounded-lg bg-slate-900/80 text-white text-xs">Kaldır</button>
-                    </div>
-                    <input type="text" id="art-image-caption" placeholder="Kapak görseli açıklaması / kaynak bilgisi..." class="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none">
-                </div>
 
-                <!-- Çoklu Ek Görsel / Diyagram Galerisi -->
-                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-300 dark:border-slate-700 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Makale İçi Ek Görseller / Şemalar (Çoklu)</span>
-                        <label class="cursor-pointer px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">
-                            + Ek Resimler Seç
-                            <input type="file" id="art-gallery-input" accept="image/*" multiple onchange="handleGalleryUpload(event)" class="hidden">
-                        </label>
+                    <!-- Çoklu Galeri -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-300 dark:border-slate-700 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Ek Görseller / Şemalar</span>
+                            <label class="cursor-pointer px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500">
+                                + Çoklu Seç
+                                <input type="file" id="art-gallery-input" accept="image/*" multiple onchange="handleGalleryUpload(event)" class="hidden">
+                            </label>
+                        </div>
+                        <div id="art-gallery-preview-list" class="grid grid-cols-2 gap-2 max-h-40 overflow-y-auto empty:hidden"></div>
                     </div>
-                    <div id="art-gallery-preview-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 empty:hidden"></div>
                 </div>
 
                 <div>
@@ -544,9 +614,24 @@
                     <textarea id="art-summary" rows="2" required placeholder="Makalenin kısa özeti..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-emerald-500"></textarea>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Makale İçeriği *</label>
-                    <textarea id="art-body" rows="6" required placeholder="Detaylı bilimsel açıklamayı buraya yazın..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-emerald-500"></textarea>
+                <!-- Zengin Bilimsel Metin Araç Çubuğu -->
+                <div class="space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">Makale İçeriği * (Alt başlıklar otomatik İçindekiler oluşturur)</label>
+                        <button type="button" id="art-preview-toggle-btn" onclick="toggleArticlePreview()" class="px-2.5 py-1 rounded-lg text-xs font-bold kb-badge-accent">Önizleme</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1 p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <button type="button" onclick="handleEditorToolbar('art-body', 'h2')" class="px-2 py-1 rounded text-xs font-extrabold hover:bg-white dark:hover:bg-slate-700">H2 Başlık</button>
+                        <button type="button" onclick="handleEditorToolbar('art-body', 'h3')" class="px-2 py-1 rounded text-xs font-bold hover:bg-white dark:hover:bg-slate-700">H3</button>
+                        <button type="button" onclick="handleEditorToolbar('art-body', 'bold')" class="px-2 py-1 rounded text-xs font-extrabold hover:bg-white dark:hover:bg-slate-700">Kalın</button>
+                        <button type="button" onclick="handleEditorToolbar('art-body', 'italic')" class="px-2 py-1 rounded text-xs italic hover:bg-white dark:hover:bg-slate-700">İtalik</button>
+                        <button type="button" onclick="handleEditorToolbar('art-body', 'callout')" class="px-2 py-1 rounded text-xs font-semibold hover:bg-white dark:hover:bg-slate-700">💡 Bilgi Kutusu</button>
+                        <button type="button" onclick="handleEditorToolbar('art-body', 'quote')" class="px-2 py-1 rounded text-xs font-semibold hover:bg-white dark:hover:bg-slate-700">❝ Alıntı</button>
+                        <button type="button" onclick="handleEditorToolbar('art-body', 'ul')" class="px-2 py-1 rounded text-xs font-semibold hover:bg-white dark:hover:bg-slate-700">• Liste</button>
+                        <button type="button" onclick="handleEditorToolbar('art-body', 'code')" class="px-2 py-1 rounded text-xs font-mono hover:bg-white dark:hover:bg-slate-700">Formül/Kod</button>
+                    </div>
+                    <textarea id="art-body" rows="8" required placeholder="Detaylı bilimsel açıklamayı buraya yazın..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-emerald-500"></textarea>
+                    <div id="art-body-preview" class="hidden p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 article-prose font-serif text-sm max-h-72 overflow-y-auto"></div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -554,42 +639,80 @@
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Etiketler (Virgülle ayırın)</label>
                         <input type="text" id="art-tags" placeholder="evrim, genetik, astrofizik" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-emerald-500">
                     </div>
-                    <div class="flex items-center pt-5">
+                    <div class="flex flex-wrap items-center gap-4 pt-5">
                         <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 dark:text-slate-300">
                             <input type="checkbox" id="art-editor-pick" class="w-4 h-4 accent-emerald-600 rounded">
-                            Editör Seçimi olarak işaretle
+                            <span>⭐ Editör Seçimi</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 dark:text-slate-300">
+                            <input type="checkbox" id="art-pinned" class="w-4 h-4 accent-amber-500 rounded">
+                            <span>📌 Akış Üstüne Sabitle</span>
                         </label>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Kaynakça & Referanslar (Her satıra bir kaynak)</label>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Kaynakça & Referanslar (Her satıra bir akademik kaynak)</label>
                     <textarea id="art-references" rows="2" placeholder="Örn: Darwin, C. (1859). On the Origin of Species..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono outline-none focus:border-emerald-500"></textarea>
                 </div>
 
                 <div class="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                     <button type="button" onclick="closeModal('modal-article')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300">İptal</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700">Makaleyi Yayımla</button>
+                    <button type="submit" id="art-submit-btn" class="px-5 py-2 rounded-xl text-xs font-bold kb-btn-accent">Makaleyi Yayımla</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- 5. MODAL: TAM EKRAN MAKALE OKUYUCU -->
+    <!-- 6. MODAL: TAM EKRAN GELİŞMİŞ MAKALE OKUYUCU -->
     <div id="modal-reader" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-4 flex items-start justify-center">
         <div class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-6">
-            <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-3.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-                <span id="reader-category" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400"></span>
-                <div class="flex items-center gap-2">
-                    <button type="button" id="reader-like-btn" onclick="toggleArticleVoteFromReader()" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-colors"></button>
-                    <button type="button" onclick="closeModal('modal-reader')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+            <!-- Okuma İlerleme Çubuğu -->
+            <div class="sticky top-0 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+                <div class="w-full h-1 bg-slate-100 dark:bg-slate-800">
+                    <div id="reader-progress-bar" class="h-full kb-btn-accent" style="width:0%"></div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3">
+                    <div class="flex items-center gap-2">
+                        <span id="reader-category" class="px-2.5 py-1 rounded-lg text-xs font-bold kb-badge-accent"></span>
+                        <span id="reader-series-badge" class="hidden px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-50 text-purple-700 dark:bg-purple-950 dark:text-purple-300"></span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <div id="reader-manage-slot" class="flex items-center gap-1.5"></div>
+                        <button type="button" onclick="adjustReaderFontSize(-1)" title="Yazıyı Küçült" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">A-</button>
+                        <button type="button" onclick="adjustReaderFontSize(1)" title="Yazıyı Büyüt" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800">A+</button>
+                        <button type="button" id="reader-tts-btn" onclick="toggleArticleTTS()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">🔊 Dinle</button>
+                        <button type="button" id="reader-bookmark-btn" onclick="toggleBookmarkFromReader()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">☆ Kaydet</button>
+                        <button type="button" onclick="toggleReaderCitationBox()" title="Akademik Kaynak Göster" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">❝ Kaynak Göster</button>
+                        <button type="button" onclick="shareCurrentArticle()" title="Paylaş" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">🔗 Paylaş</button>
+                        <button type="button" onclick="printCurrentArticle()" title="Yazdır veya PDF Kaydet" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">🖨️ PDF</button>
+                        <button type="button" id="reader-like-btn" onclick="toggleArticleVoteFromReader()" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-colors"></button>
+                        <button type="button" onclick="closeModal('modal-reader')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+                    </div>
                 </div>
             </div>
 
             <article class="p-6 sm:p-8">
                 <h1 id="reader-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight mb-3"></h1>
                 <div id="reader-meta" class="text-xs text-slate-500 dark:text-slate-400 mb-5"></div>
+
+                <!-- Akademik Kaynak Göster Kutusu -->
+                <div id="reader-citation-box" class="hidden mb-6 p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-2.5">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">Akademik Alıntı & Kaynak Gösterme</div>
+                    <p id="reader-apa-preview" class="text-xs font-mono text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-amber-200/70 dark:border-amber-800"></p>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="copyCitationText('apa')" class="px-3 py-1.5 rounded-lg text-xs font-bold kb-btn-accent">APA 7 Kopyala</button>
+                        <button type="button" onclick="copyCitationText('bibtex')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white">BibTeX Kopyala</button>
+                    </div>
+                </div>
+
                 <p id="reader-summary" class="text-base font-medium text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border-l-4 border-emerald-600 mb-6"></p>
+
+                <!-- Otomatik İçindekiler -->
+                <div id="reader-toc-box" class="hidden mb-6 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">İçindekiler</div>
+                    <div id="reader-toc-list" class="space-y-1"></div>
+                </div>
 
                 <figure id="reader-image-figure" class="hidden mb-6">
                     <img id="reader-image" src="" alt="Kapak Görseli" class="w-full max-h-[420px] object-cover rounded-xl border border-slate-200 dark:border-slate-800">
@@ -604,6 +727,12 @@
                     <div id="reader-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
                 </div>
 
+                <!-- Makalede Geçen Bilim Sözlüğü Kavramları (Otomatik Eşleşme) -->
+                <div id="reader-glossary-box" class="hidden mt-7 p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2.5">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider kb-text-accent">📖 Makalede Geçen Bilim Sözlüğü Kavramları</h4>
+                    <div id="reader-glossary-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+
                 <!-- Etiketler -->
                 <div id="reader-tags" class="flex flex-wrap gap-2 mt-6 pt-5 border-t border-slate-200 dark:border-slate-800"></div>
 
@@ -611,6 +740,12 @@
                 <div id="reader-references-box" class="hidden mt-6 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
                     <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Kaynakça ve Referanslar</h4>
                     <ol id="reader-references-list" class="list-decimal list-inside space-y-1 text-xs text-slate-600 dark:text-slate-400 font-mono"></ol>
+                </div>
+
+                <!-- Benzer Makaleler -->
+                <div id="reader-related-box" class="hidden mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Önerilen Diğer Bilimsel Makaleler</h4>
+                    <div id="reader-related-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
 
                 <!-- Okuyucu Yorumları -->
@@ -625,25 +760,18 @@
         </div>
     </div>
 
-    <!-- 6. MODAL: SORU SOR (GÖRSEL YÜKLEMELİ) -->
+    <!-- 7. MODAL: SORU SOR / DÜZENLE -->
     <div id="modal-question" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
         <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8">
             <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
-                <h3 class="text-base font-bold text-slate-900 dark:text-white">Bilimsel Soru Sor</h3>
+                <h3 id="q-modal-heading" class="text-base font-bold text-slate-900 dark:text-white">Bilimsel Soru Sor</h3>
                 <button type="button" onclick="closeModal('modal-question')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700">✕</button>
             </div>
-            <form onsubmit="submitQuestion(event)" class="p-6 space-y-4">
+            <form id="form-question" onsubmit="submitQuestion(event)" class="p-6 space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Kategori</label>
-                        <select id="q-category" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none">
-                            <option value="Evrimsel Biyoloji">Evrimsel Biyoloji</option>
-                            <option value="Fizik & Kozmoloji">Fizik & Kozmoloji</option>
-                            <option value="Astronomi">Astronomi</option>
-                            <option value="Sinirbilim & Psikoloji">Sinirbilim & Psikoloji</option>
-                            <option value="Kimya & Malzeme">Kimya & Malzeme</option>
-                            <option value="Yapay Zeka & Teknoloji">Yapay Zeka & Teknoloji</option>
-                        </select>
+                        <select id="q-category" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none"></select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Soran Üye</label>
@@ -673,71 +801,74 @@
                 </div>
                 <div class="flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-question')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300">İptal</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700">Soruyu Gönder</button>
+                    <button type="submit" id="q-submit-btn" class="px-5 py-2 rounded-xl text-xs font-bold kb-btn-accent">Soruyu Gönder</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- 7. MODAL: SÖZLÜK TERİMİ EKLE -->
-    <div id="modal-dictionary" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+    <!-- 8. MODAL: SÖZLÜK TERİMİ EKLE / DÜZENLE -->
+    <div id="modal-dictionary" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8">
             <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
-                <h3 class="text-base font-bold text-slate-900 dark:text-white">Bilim Sözlüğüne Terim Ekle</h3>
+                <h3 id="dict-modal-heading" class="text-base font-bold text-slate-900 dark:text-white">Bilim Sözlüğüne Terim Ekle</h3>
                 <button type="button" onclick="closeModal('modal-dictionary')" class="p-1.5 rounded-lg text-slate-400">✕</button>
             </div>
-            <form onsubmit="submitTerm(event)" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Kavram / Terim Adı *</label>
-                    <input type="text" id="dict-term" required placeholder="Örn: Doğal Seçilim" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none">
+            <form id="form-dictionary" onsubmit="submitTerm(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Kavram / Terim Adı *</label>
+                        <input type="text" id="dict-term" required placeholder="Örn: Doğal Seçilim" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">İngilizce Karşılığı</label>
+                        <input type="text" id="dict-english" placeholder="Natural Selection" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none">
+                    </div>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Bilim Dalı</label>
-                    <select id="dict-category" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none">
-                        <option value="Evrimsel Biyoloji">Evrimsel Biyoloji</option>
-                        <option value="Fizik & Kozmoloji">Fizik & Kozmoloji</option>
-                        <option value="Astronomi">Astronomi</option>
-                        <option value="Sinirbilim & Psikoloji">Sinirbilim & Psikoloji</option>
-                        <option value="Kimya & Malzeme">Kimya & Malzeme</option>
-                    </select>
+                    <select id="dict-category" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none"></select>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Bilimsel Tanım *</label>
                     <textarea id="dict-definition" rows="4" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none"></textarea>
                 </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Köken / Etimoloji veya İlgili Kavramlar</label>
+                    <input type="text" id="dict-etymology" placeholder="Örn: Adaptasyon, Mutasyon" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none">
+                </div>
                 <div class="flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-dictionary')" class="px-4 py-2 rounded-xl text-xs font-semibold">İptal</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700">Terimi Kaydet</button>
+                    <button type="submit" id="dict-submit-btn" class="px-4 py-2 rounded-xl text-xs font-bold kb-btn-accent">Terimi Kaydet</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- 8. MODAL: AKADEMİ DERS MODÜLÜ EKLE -->
-    <div id="modal-lesson" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+    <!-- 9. MODAL: AKADEMİ DERS MODÜLÜ EKLE / DÜZENLE -->
+    <div id="modal-lesson" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8">
             <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
-                <h3 class="text-base font-bold text-slate-900 dark:text-white">Akademi Ders Modülü Ekle</h3>
+                <h3 id="les-modal-heading" class="text-base font-bold text-slate-900 dark:text-white">Akademi Ders Modülü Ekle</h3>
                 <button type="button" onclick="closeModal('modal-lesson')" class="p-1.5 rounded-lg text-slate-400">✕</button>
             </div>
-            <form onsubmit="submitLesson(event)" class="p-6 space-y-4">
-                <div class="grid grid-cols-2 gap-3">
+            <form id="form-lesson" onsubmit="submitLesson(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Alan</label>
-                        <select id="les-category" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
-                            <option value="Evrimsel Biyoloji">Evrimsel Biyoloji</option>
-                            <option value="Fizik & Kozmoloji">Fizik & Kozmoloji</option>
-                            <option value="Astronomi">Astronomi</option>
-                            <option value="Yapay Zeka & Teknoloji">Yapay Zeka & Teknoloji</option>
-                        </select>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Bilim Dalı</label>
+                        <select id="les-category" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"></select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Seviye</label>
-                        <select id="les-level" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <select id="les-level" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
                             <option value="Giriş Seviyesi">Giriş Seviyesi</option>
                             <option value="Orta Düzey">Orta Düzey</option>
                             <option value="İleri Akademik">İleri Akademik</option>
                         </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Tahmini Süre</label>
+                        <input type="text" id="les-duration" value="15 dk" placeholder="Örn: 20 dk" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
                     </div>
                 </div>
                 <div>
@@ -745,37 +876,73 @@
                     <input type="text" id="les-title" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Müfredat Özeti *</label>
-                    <textarea id="les-desc" rows="3" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Kısa Müfredat Özeti *</label>
+                    <textarea id="les-desc" rows="2" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Tam Ders İçeriği (Markdown Destekli) *</label>
+                    <textarea id="les-content" rows="6" required placeholder="## 1. Bölüm&#10;Ders anlatımını ve temel kavramları yazın..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
                 </div>
                 <div class="flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-lesson')" class="px-4 py-2 rounded-xl text-xs font-semibold">İptal</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700">Modülü Ekle</button>
+                    <button type="submit" id="les-submit-btn" class="px-4 py-2 rounded-xl text-xs font-bold kb-btn-accent">Modülü Ekle</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- 9. MODAL: ETKİNLİK OLUŞTUR -->
-    <div id="modal-event" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+    <!-- 10. MODAL: AKADEMİ DERS OKUYUCU -->
+    <div id="modal-lesson-reader" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-4 flex items-start justify-center">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8">
             <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
-                <h3 class="text-base font-bold text-slate-900 dark:text-white">Bilim Etkinliği Oluştur</h3>
+                <span class="text-xs font-extrabold uppercase tracking-wider kb-text-accent">Kreatif Bilim Akademi Modülü</span>
+                <button type="button" onclick="closeModal('modal-lesson-reader')" class="p-1.5 rounded-lg text-slate-400">✕</button>
+            </div>
+            <div id="lesson-reader-content" class="p-6 sm:p-8"></div>
+        </div>
+    </div>
+
+    <!-- 11. MODAL: ETKİNLİK OLUŞTUR / DÜZENLE -->
+    <div id="modal-event" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+                <h3 id="ev-modal-heading" class="text-base font-bold text-slate-900 dark:text-white">Bilim Etkinliği Oluştur</h3>
                 <button type="button" onclick="closeModal('modal-event')" class="p-1.5 rounded-lg text-slate-400">✕</button>
             </div>
-            <form onsubmit="submitEvent(event)" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Etkinlik Başlığı *</label>
-                    <input type="text" id="ev-title" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+            <form id="form-event" onsubmit="submitEvent(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Etkinlik Başlığı *</label>
+                        <input type="text" id="ev-title" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Tür</label>
+                        <select id="ev-type" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                            <option value="Seminer">Seminer</option>
+                            <option value="Gözlem Gecesi">Gözlem Gecesi</option>
+                            <option value="Atölye">Atölye</option>
+                            <option value="Konferans">Konferans</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Tarih *</label>
-                        <input type="date" id="ev-date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <input type="date" id="ev-date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
                     </div>
                     <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Saat</label>
+                        <input type="time" id="ev-time" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Konum / Platform *</label>
-                        <input type="text" id="ev-location" required placeholder="Çevrimiçi / Gözlemevi" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <input type="text" id="ev-location" required placeholder="Çevrimiçi / Gözlemevi" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Katılım Linki (İsteğe Bağlı)</label>
+                        <input type="url" id="ev-url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
                     </div>
                 </div>
                 <div>
@@ -784,9 +951,165 @@
                 </div>
                 <div class="flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-event')" class="px-4 py-2 rounded-xl text-xs font-semibold">İptal</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700">Etkinliği Ekle</button>
+                    <button type="submit" id="ev-submit-btn" class="px-4 py-2 rounded-xl text-xs font-bold kb-btn-accent">Etkinliği Ekle</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- 12. MODAL: BİLİM TESTİ (QUIZ) OLUŞTURUCU -->
+    <div id="modal-quiz-creator" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Yeni Bilimsel Bilgi Testi Oluştur</h3>
+                <button type="button" onclick="closeModal('modal-quiz-creator')" class="p-1.5 rounded-lg text-slate-400">✕</button>
+            </div>
+            <form id="form-quiz-creator" onsubmit="submitNewQuiz(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Test Başlığı *</label>
+                        <input type="text" id="quiz-title" required placeholder="Örn: Kuantum ve Görelilik Testi" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Bilim Dalı</label>
+                        <select id="quiz-category" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Zorluk</label>
+                        <select id="quiz-difficulty" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                            <option value="Temel">Temel</option>
+                            <option value="Orta" selected>Orta</option>
+                            <option value="İleri">İleri</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Kısa Açıklama</label>
+                    <input type="text" id="quiz-desc" placeholder="Testin kapsamını kısaca özetleyin..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                </div>
+                <div id="quiz-draft-questions-box" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+                <div class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800">
+                    <button type="button" onclick="addQuizQuestionDraft()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold kb-badge-accent">+ Yeni Soru Ekle</button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeModal('modal-quiz-creator')" class="px-4 py-2 rounded-xl text-xs font-semibold">İptal</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold kb-btn-accent">Testi Yayımla</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 13. MODAL: İNTERAKTİF BİLİM TESTİ OYNATICI -->
+    <div id="modal-quiz-player" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+                <span class="text-xs font-extrabold uppercase tracking-wider kb-text-accent">İnteraktif Bilim Testi</span>
+                <button type="button" onclick="closeModal('modal-quiz-player')" class="p-1.5 rounded-lg text-slate-400">✕</button>
+            </div>
+            <div id="quiz-player-content" class="p-6"></div>
+        </div>
+    </div>
+
+    <!-- 14. MODAL: BİLİMSEL ANKET OLUŞTURUCU -->
+    <div id="modal-poll-creator" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Bilimsel Topluluk Anketi Başlat</h3>
+                <button type="button" onclick="closeModal('modal-poll-creator')" class="p-1.5 rounded-lg text-slate-400">✕</button>
+            </div>
+            <form id="form-poll-creator" onsubmit="submitNewPoll(event)" class="p-6 space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Bilim Dalı</label>
+                    <select id="poll-category" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Anket Sorusu *</label>
+                    <input type="text" id="poll-question" required placeholder="Örn: Önümüzdeki 20 yılda Mars'ta kalıcı üs kurulabilir mi?" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Bağlam Notu (İsteğe Bağlı)</label>
+                    <input type="text" id="poll-desc" placeholder="Tartışma çerçevesini belirtin..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                </div>
+                <div class="space-y-2 pt-1">
+                    <label class="block text-xs font-semibold text-slate-500">Seçenekler (En az 2 seçenek)</label>
+                    <input type="text" id="poll-opt-1" required placeholder="1. Seçenek *" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    <input type="text" id="poll-opt-2" required placeholder="2. Seçenek *" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    <input type="text" id="poll-opt-3" placeholder="3. Seçenek (İsteğe Bağlı)" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    <input type="text" id="poll-opt-4" placeholder="4. Seçenek (İsteğe Bağlı)" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-poll-creator')" class="px-4 py-2 rounded-xl text-xs font-semibold">İptal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white">Anketi Yayımla</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 15. MODAL: KURUCU ÖZEL ALAN İÇERİĞİ EKLE / DÜZENLE -->
+    <div id="modal-custom-item" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+                <h3 id="ci-modal-heading" class="text-base font-bold text-slate-900 dark:text-white">Yeni Kayıt Ekle</h3>
+                <button type="button" onclick="closeModal('modal-custom-item')" class="p-1.5 rounded-lg text-slate-400">✕</button>
+            </div>
+            <form id="form-custom-item" onsubmit="submitCustomItem(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Başlık *</label>
+                        <input type="text" id="ci-title" required placeholder="İçerik başlığı..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Kategori / Etiket</label>
+                        <input type="text" id="ci-badge" placeholder="Örn: Gözlem, Kitap, Deney" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Kısa Özet *</label>
+                    <textarea id="ci-summary" rows="2" required placeholder="Kart üzerinde görünecek özet açıklama..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"></textarea>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-300 dark:border-slate-700 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold">Kapak Görseli (İsteğe Bağlı)</span>
+                        <label class="cursor-pointer px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                            Görsel Seç
+                            <input type="file" id="ci-image-input" accept="image/*" onchange="handleSingleImageUpload(event, 'custom_item')" class="hidden">
+                        </label>
+                    </div>
+                    <div id="ci-image-preview-box" class="hidden relative">
+                        <img id="ci-image-preview" src="" alt="Önizleme" class="w-full max-h-40 object-cover rounded-lg">
+                        <button type="button" onclick="clearSingleImage('custom_item')" class="absolute top-2 right-2 px-2 py-0.5 rounded bg-slate-900/80 text-white text-xs">Kaldır</button>
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-semibold text-slate-500">Detaylı İçerik (Markdown Destekli) *</label>
+                    <div class="flex flex-wrap gap-1 p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <button type="button" onclick="handleEditorToolbar('ci-body', 'h2')" class="px-2 py-1 rounded text-xs font-bold hover:bg-white dark:hover:bg-slate-700">H2</button>
+                        <button type="button" onclick="handleEditorToolbar('ci-body', 'bold')" class="px-2 py-1 rounded text-xs font-bold hover:bg-white dark:hover:bg-slate-700">Kalın</button>
+                        <button type="button" onclick="handleEditorToolbar('ci-body', 'callout')" class="px-2 py-1 rounded text-xs hover:bg-white dark:hover:bg-slate-700">💡 Bilgi Kutusu</button>
+                        <button type="button" onclick="handleEditorToolbar('ci-body', 'ul')" class="px-2 py-1 rounded text-xs hover:bg-white dark:hover:bg-slate-700">• Liste</button>
+                    </div>
+                    <textarea id="ci-body" rows="6" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Dış Kaynak / Referans Bağlantısı (İsteğe Bağlı)</label>
+                    <input type="url" id="ci-url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                </div>
+                <div class="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                    <button type="button" onclick="closeModal('modal-custom-item')" class="px-4 py-2 rounded-xl text-xs font-semibold">İptal</button>
+                    <button type="submit" id="ci-submit-btn" class="px-5 py-2 rounded-xl text-xs font-bold kb-btn-accent">Yayımla</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 16. MODAL: KURUCU ÖZEL ALAN İÇERİĞİ TAM EKRAN OKUYUCU -->
+    <div id="modal-custom-reader" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-4 flex items-start justify-center">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-6">
+            <div class="flex items-center justify-between px-6 py-3.5 border-b border-slate-200 dark:border-slate-800">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">İçerik Detayı</span>
+                <button type="button" onclick="closeModal('modal-custom-reader')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+            </div>
+            <div id="custom-reader-content" class="p-6 sm:p-8"></div>
         </div>
     </div>
 
